@@ -1,0 +1,6 @@
+name = "Kulu"
+querio-managed-workspace-id = "cmxrmfyyu010b01z7i8vp1o2d"
+
+[context]
+include = [ "querio.toml", "memory/**", "datasources/**", "skills/**", "notebooks/**", "files/**" ]
+exclude = []

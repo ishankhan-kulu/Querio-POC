@@ -1,0 +1,2455 @@
+{
+  "schemas": [
+    {
+      "name": "dating_app",
+      "description": "Anonymised export of 1,209 dating app users (2011-2021): profile plus lifetime swipe, match and messaging totals. One row per user, no event history.",
+      "visible": true,
+      "tables": [
+        {
+          "name": "users",
+          "description": "One row per dating app user with lifetime totals. 88% are men (1,059 Male / 150 Female), so always compare rates (match_rate_pct, right_swipe_pct) rather than raw counts when comparing groups. Users with zero right swipes have NULL rates.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "user_id",
+              "type": "integer",
+              "description": "Surrogate user id, 1-1209 in signup order.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "gender",
+              "type": "text",
+              "description": "'Male' or 'Female'.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interested_in",
+              "type": "text",
+              "description": "Who the user wants to see: 'Women' (1,018), 'Men' (134) or 'Everyone' (57).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "age",
+              "type": "integer",
+              "description": "Age in years at time of export, 18-51 (median 24). NULL for 28 users whose birth date was implausible.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "birth_date",
+              "type": "date",
+              "description": "Date of birth. NULL when implausible.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "city",
+              "type": "text",
+              "description": "City name as entered by the user; free text, 40% NULL.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "country",
+              "type": "text",
+              "description": "Country name, 40% NULL. Values match demographics.countries.country exactly (e.g. 'United States', 'Germany', 'United Kingdom'). Top countries: United States 227, Germany 55, United Kingdom 45, Canada 32.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "job_title",
+              "type": "text",
+              "description": "Free-text job title as written on the profile (65% NULL). Use job_category for grouping.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "job_category",
+              "type": "text",
+              "description": "Job title grouped by keyword. One of: 'Software & Data' (123), 'Business & Finance' (83), 'Student & Research' (59), 'Engineering' (44), 'Other' (36), 'Creative & Design' (27), 'Service & Trades' (23), 'Healthcare' (13), 'Education' (6). NULL when no job is listed.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "has_education_listed",
+              "type": "boolean",
+              "description": "Whether the profile lists any education. Only 209 users (17%) list it.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "linked_photo_account",
+              "type": "boolean",
+              "description": "Whether the user linked a photo-sharing social account to their profile (22%).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "linked_music_account",
+              "type": "boolean",
+              "description": "Whether the user linked a music streaming account to their profile (38%).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "signup_date",
+              "type": "date",
+              "description": "Date the account was created, 2011-02 to 2021-11.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "days_active",
+              "type": "integer",
+              "description": "Days between first and last app activity (0-2,319, avg 327).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "app_opens",
+              "type": "integer",
+              "description": "Lifetime number of app opens.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "right_swipes",
+              "type": "integer",
+              "description": "Lifetime right swipes (likes). Avg 14.6k; some power users exceed 100k.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "left_swipes",
+              "type": "integer",
+              "description": "Lifetime left swipes (passes).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "right_swipe_pct",
+              "type": "numeric",
+              "description": "right_swipes / (right_swipes + left_swipes) * 100: how picky the user is (low = picky). NULL with no swipes. Avg 35%.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "matches",
+              "type": "integer",
+              "description": "Lifetime number of mutual matches.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "match_rate_pct",
+              "type": "numeric",
+              "description": "matches / right_swipes * 100: share of likes that became matches. THE headline success metric. NULL when the user never swiped right. Avg 9%; women average far higher than men.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "conversations",
+              "type": "integer",
+              "description": "Matches that turned into at least one message.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "messages_sent",
+              "type": "integer",
+              "description": "Lifetime messages sent.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "messages_received",
+              "type": "integer",
+              "description": "Lifetime messages received.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "one_message_conversations",
+              "type": "integer",
+              "description": "Conversations that consisted of a single message.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "one_message_conversation_pct",
+              "type": "numeric",
+              "description": "one_message_conversations as % of conversations (0-100).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "ghosted_after_first_message",
+              "type": "integer",
+              "description": "Conversations where the match never replied to the user's first message.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "longest_conversation_messages",
+              "type": "integer",
+              "description": "Messages in the user's longest conversation.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "longest_conversation_days",
+              "type": "integer",
+              "description": "Duration in days of the user's longest conversation.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "avg_conversation_messages",
+              "type": "numeric",
+              "description": "Average messages per conversation.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "avg_conversation_days",
+              "type": "numeric",
+              "description": "Average conversation duration in days.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "median_conversation_messages",
+              "type": "integer",
+              "description": "Median messages per conversation.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "median_conversation_days",
+              "type": "numeric",
+              "description": "Median conversation duration in days.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "age_filter_min",
+              "type": "integer",
+              "description": "Youngest age the user wants to see.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "age_filter_max",
+              "type": "integer",
+              "description": "Oldest age the user wants to see; NULL means no upper limit.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        }
+      ],
+      "created_at": ""
+    },
+    {
+      "name": "demographics",
+      "description": "Country indicators by year: population (back to 10,000 BC), life expectancy, GDP per capita, fertility, median age, urbanisation, CO2 emissions, happiness and internet use.",
+      "visible": true,
+      "tables": [
+        {
+          "name": "countries",
+          "description": "One row per country (248) or aggregate region (12). Always filter is_aggregate = false when ranking or correlating countries.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "country",
+              "type": "text",
+              "description": "Country or region name. Join key for country_stats, music.weekly_charts.country and dating_app.users.country.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "code",
+              "type": "text",
+              "description": "ISO 3166 alpha-3 code (e.g. 'USA', 'GBR'). NULL for aggregates.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "continent",
+              "type": "text",
+              "description": "'Africa', 'Europe', 'Asia', 'North America', 'Oceania' or 'South America'. NULL for aggregates.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "income_group",
+              "type": "text",
+              "description": "Latest income classification: 'High-income', 'Upper-middle-income', 'Lower-middle-income' or 'Low-income'. NULL for aggregates and some territories.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "is_aggregate",
+              "type": "boolean",
+              "description": "True for the 12 aggregate rows: World, Africa, Asia, Europe, North America, South America, Oceania, European Union (27), and the four income groups.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "country_stats",
+          "description": "One row per country (or aggregate) per year. Wide table: each indicator has its own coverage, so filter the indicator IS NOT NULL. Best common recent year: 2022 (GDP ends 2022, life expectancy 2023, happiness and internet 2025). Population goes back to -10000 (BC years are negative).",
+          "visible": true,
+          "columns": [
+            {
+              "name": "country",
+              "type": "text",
+              "description": "Joins countries.country.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "demographics",
+                  "references_table": "countries",
+                  "references_column": "country"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "description": "Calendar year; negative = BC.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "population",
+              "type": "bigint",
+              "description": "Population.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "life_expectancy",
+              "type": "numeric",
+              "description": "Life expectancy at birth in years (to 2023).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "gdp_per_capita",
+              "type": "numeric",
+              "description": "GDP per person in international dollars at 2011 prices, purchasing power parity adjusted, so comparable across countries and years (to 2022; long history back to 1800s for many countries). Some oil states have distorted early-1990s values.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "fertility_rate",
+              "type": "numeric",
+              "description": "Children born per woman (to 2023). 2.1 is replacement level.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "median_age",
+              "type": "numeric",
+              "description": "Median age of the population in years (estimates, no projections).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "urban_population_pct",
+              "type": "numeric",
+              "description": "Share of the population living in urban areas, %.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "co2_per_capita_tonnes",
+              "type": "numeric",
+              "description": "CO2 emissions per person, tonnes per year.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "happiness_score",
+              "type": "numeric",
+              "description": "Average self-reported life satisfaction, 0 (worst possible life) to 10 (best); survey-based, 2011-2025, 176 countries.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "internet_users_pct",
+              "type": "numeric",
+              "description": "Share of the population using the internet, %.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        }
+      ],
+      "created_at": ""
+    },
+    {
+      "name": "movie_reviews",
+      "description": "100k star ratings and tags from 610 movie fans on a movie recommendation community, 1996-2018. A small, opinionated audience to contrast with the mass audience ratings in movies.titles.",
+      "visible": true,
+      "tables": [
+        {
+          "name": "movie_genres",
+          "description": "One row per movie per genre (19 genres).",
+          "visible": true,
+          "columns": [
+            {
+              "name": "movie_id",
+              "type": "integer",
+              "description": "Joins movie_reviews.movies.movie_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "movie_reviews",
+                  "references_table": "movies",
+                  "references_column": "movie_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "genre",
+              "type": "text",
+              "description": "One of: Drama, Comedy, Thriller, Action, Romance, Adventure, Crime, Sci-Fi, Horror, Fantasy, Children, Animation, Mystery, Documentary, War, Musical, Western, IMAX, Film-Noir.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "movies",
+          "description": "9,742 movies that the community rated. title_id links to movies.titles (9,143 of 9,742 match; use an inner join) so you can compare community stars against mass audience ratings.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "movie_id",
+              "type": "integer",
+              "description": "Movie id within this community. Joins ratings, tags and movie_genres.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "title",
+              "type": "text",
+              "description": "Movie title (without year).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "release_year",
+              "type": "integer",
+              "description": "Release year.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "genres",
+              "type": "text",
+              "description": "Genres, comma separated (e.g. 'Adventure, Animation, Children'). NULL when none listed.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "title_id",
+              "type": "integer",
+              "description": "Joins movies.titles.title_id for audience rating, votes, cast and crew. About 600 movies have no match (inner join drops them).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "ratings",
+          "description": "One row per user per rated movie (100,836). Stars are 0.5-5.0 in half steps (avg 3.5). To compare with movies.titles.average_rating (1-10) multiply stars by 2.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "user_id",
+              "type": "integer",
+              "description": "Community member id, 1-610.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "movie_id",
+              "type": "integer",
+              "description": "Joins movie_reviews.movies.movie_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "movie_reviews",
+                  "references_table": "movies",
+                  "references_column": "movie_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "rating",
+              "type": "numeric",
+              "description": "Stars, 0.5-5.0.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "rated_at",
+              "type": "timestamp with time zone",
+              "description": "When the rating was given.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "tags",
+          "description": "Free-text tags users attached to movies (3,683), e.g. 'funny', 'atmospheric', 'twist ending'.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "user_id",
+              "type": "integer",
+              "description": "Community member id.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "movie_id",
+              "type": "integer",
+              "description": "Joins movie_reviews.movies.movie_id.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [
+                {
+                  "references_schema": "movie_reviews",
+                  "references_table": "movies",
+                  "references_column": "movie_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "tag",
+              "type": "text",
+              "description": "Tag text as typed by the user.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "tagged_at",
+              "type": "timestamp with time zone",
+              "description": "When the tag was added.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        }
+      ],
+      "created_at": ""
+    },
+    {
+      "name": "movies",
+      "description": "Movies and TV series with 1,000+ audience votes (65,635 titles), their 529k rated episodes, and top cast and crew. Audience ratings are 1-10.",
+      "visible": true,
+      "tables": [
+        {
+          "name": "cast_crew",
+          "description": "Top-billed cast and key crew per title (about 19 per title, 1.2M rows). For actors use role_category IN ('actor','actress'). For the complete list of directors/writers use the directors/writers tables.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "title_id",
+              "type": "integer",
+              "description": "Joins titles.title_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "movies",
+                  "references_table": "titles",
+                  "references_column": "title_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "billing_order",
+              "type": "integer",
+              "description": "Billing position on the title (1 = top billed).",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "person_id",
+              "type": "integer",
+              "description": "Joins people.person_id.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [
+                {
+                  "references_schema": "movies",
+                  "references_table": "people",
+                  "references_column": "person_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "role_category",
+              "type": "text",
+              "description": "One of: actor, actress, writer, producer, editor, composer, director, cinematographer, casting_director, self (appears as themselves), production_designer, archive_footage, archive_sound.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "job",
+              "type": "text",
+              "description": "Specific job for crew (e.g. 'screenplay', 'novel', 'executive producer'); mostly NULL for cast.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "characters",
+              "type": "text",
+              "description": "Character name(s) played, comma separated. NULL for crew.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "directors",
+          "description": "Every credited director per title. TV series list all episode directors, so for 'a director's films' filter titles.title_type = 'movie'.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "title_id",
+              "type": "integer",
+              "description": "Joins titles.title_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "movies",
+                  "references_table": "titles",
+                  "references_column": "title_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "person_id",
+              "type": "integer",
+              "description": "Joins people.person_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "movies",
+                  "references_table": "people",
+                  "references_column": "person_id"
+                }
+              ],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "episodes",
+          "description": "Every rated episode of the TV series in titles (529k). Great for season-over-season rating trends. Filter num_votes >= 100 to skip barely-rated episodes; season_number can be NULL or very large for daily shows.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "episode_id",
+              "type": "integer",
+              "description": "Episode id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "series_id",
+              "type": "integer",
+              "description": "The show this episode belongs to; joins titles.title_id.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [
+                {
+                  "references_schema": "movies",
+                  "references_table": "titles",
+                  "references_column": "title_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "season_number",
+              "type": "integer",
+              "description": "Season number (1.3% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "episode_number",
+              "type": "integer",
+              "description": "Episode number within the season.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "title",
+              "type": "text",
+              "description": "Episode title.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "air_year",
+              "type": "integer",
+              "description": "Year the episode aired.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "runtime_minutes",
+              "type": "integer",
+              "description": "Episode runtime in minutes (22% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "average_rating",
+              "type": "numeric",
+              "description": "Audience rating for this episode, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "num_votes",
+              "type": "integer",
+              "description": "Votes for this episode (min 5).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "people",
+          "description": "Actors, directors, writers and crew credited on any title (433k people).",
+          "visible": true,
+          "columns": [
+            {
+              "name": "person_id",
+              "type": "integer",
+              "description": "Person id. Joins cast_crew, directors and writers.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "name",
+              "type": "text",
+              "description": "Person's name.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "birth_year",
+              "type": "integer",
+              "description": "Birth year (65% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "death_year",
+              "type": "integer",
+              "description": "Death year; NULL if alive or unknown.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "primary_profession",
+              "type": "text",
+              "description": "Up to 3 professions, comma separated, e.g. 'actor, producer, director'.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "title_genres",
+          "description": "One row per title per genre (27 genres). Use this instead of LIKE on titles.genres.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "title_id",
+              "type": "integer",
+              "description": "Joins titles.title_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "movies",
+                  "references_table": "titles",
+                  "references_column": "title_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "genre",
+              "type": "text",
+              "description": "One of 27 genres: Drama, Comedy, Action, Crime, Romance, Thriller, Adventure, Horror, Mystery, Animation, Documentary, Fantasy, Family, Biography, Sci-Fi, History, Music, War, Sport, Musical, Western, Reality-TV, Film-Noir, Game-Show, Talk-Show, News, Short.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "titles",
+          "description": "One row per movie or show with at least 1,000 audience votes. For TV series, start_year/end_year are the run and the rating is for the whole show; per-episode ratings live in episodes. When ranking by rating, require a vote floor (e.g. num_votes >= 25000) so obscure titles do not dominate.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "title_id",
+              "type": "integer",
+              "description": "Title id. Joins title_genres, episodes.series_id, cast_crew, directors, writers and movie_reviews.movies.title_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "title_type",
+              "type": "text",
+              "description": "'movie' (49,367), 'tv_series' (10,369), 'tv_movie' (3,304) or 'tv_mini_series' (2,595). For 'movies' questions filter title_type = 'movie'.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "title",
+              "type": "text",
+              "description": "Popular (usually English) title.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "original_title",
+              "type": "text",
+              "description": "Title in the original language.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "start_year",
+              "type": "integer",
+              "description": "Release year (movies) or first year aired (series), 1906-2026.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "end_year",
+              "type": "integer",
+              "description": "Last year aired for TV series; NULL for movies and ongoing shows.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "runtime_minutes",
+              "type": "integer",
+              "description": "Runtime in minutes (episode length for series). 3% NULL.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "genres",
+              "type": "text",
+              "description": "Up to 3 genres, comma separated (e.g. 'Action, Crime, Drama'). Use title_genres to filter or group by a single genre.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "average_rating",
+              "type": "numeric",
+              "description": "Weighted audience rating, 1.0-10.0 (avg 6.4).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "num_votes",
+              "type": "integer",
+              "description": "Number of audience votes, 1,000 to 3.26M. Use as a popularity measure.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "writers",
+          "description": "Every credited writer per title.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "title_id",
+              "type": "integer",
+              "description": "Joins titles.title_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "movies",
+                  "references_table": "titles",
+                  "references_column": "title_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "person_id",
+              "type": "integer",
+              "description": "Joins people.person_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "movies",
+                  "references_table": "people",
+                  "references_column": "person_id"
+                }
+              ],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        }
+      ],
+      "created_at": ""
+    },
+    {
+      "name": "music",
+      "description": "672k music tracks (1922-2022) with audio features, 110k artists, and weekly top-50 streaming charts for 68 countries plus Global (2017-2021).",
+      "visible": true,
+      "tables": [
+        {
+          "name": "artist_genres",
+          "description": "One row per artist per fine-grained genre (4,903 genres such as 'pop', 'latin', 'k-pop', 'reggaeton', 'indie rock'). Use ILIKE '%rock%' style matching for broad families.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "artist_id",
+              "type": "integer",
+              "description": "Joins artists.artist_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "music",
+                  "references_table": "artists",
+                  "references_column": "artist_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "genre",
+              "type": "text",
+              "description": "Fine-grained genre label, lowercase.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "artists",
+          "description": "One row per artist (110k).",
+          "visible": true,
+          "columns": [
+            {
+              "name": "artist_id",
+              "type": "integer",
+              "description": "Artist id. Joins track_artists and artist_genres.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "name",
+              "type": "text",
+              "description": "Artist name.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "followers",
+              "type": "bigint",
+              "description": "Follower count at collection time (max 78.9M). 15% NULL.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "popularity",
+              "type": "integer",
+              "description": "0-100 artist popularity at collection time.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "genres",
+              "type": "text",
+              "description": "Fine-grained artist genres, comma separated (e.g. 'dance pop, pop, post-teen pop'). 41% NULL.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "track_artists",
+          "description": "Bridge between tracks and artists (one row per credited artist per track). artist_order = 1 is the main artist.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "track_id",
+              "type": "integer",
+              "description": "Joins tracks.track_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "music",
+                  "references_table": "tracks",
+                  "references_column": "track_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "artist_id",
+              "type": "integer",
+              "description": "Joins artists.artist_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "music",
+                  "references_table": "artists",
+                  "references_column": "artist_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "artist_order",
+              "type": "integer",
+              "description": "Credit position; 1 = main artist, 2+ = featured.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "track_genres",
+          "description": "Curated genre label for ~90k tracks (114 genres such as 'pop', 'rock', 'hip-hop', 'k-pop', 'classical', 'metal', 'reggaeton'). Covers only a subset of tracks; for broader coverage go through track_artists -> artist_genres.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "track_id",
+              "type": "integer",
+              "description": "Joins tracks.track_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "music",
+                  "references_table": "tracks",
+                  "references_column": "track_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "genre",
+              "type": "text",
+              "description": "Curated genre, lowercase.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "tracks",
+          "description": "One row per track. Audio features (danceability...tempo) are 0-1 scores unless noted. Exclude is_spoken_word = true for music trend questions. ~13.5k tracks that only appear in weekly_charts have names but NULL audio features, popularity and release year. Use popularity for 'top songs'.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "track_id",
+              "type": "integer",
+              "description": "Track id. Joins track_artists, track_genres and weekly_charts.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "track_name",
+              "type": "text",
+              "description": "Track title.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "album_name",
+              "type": "text",
+              "description": "Album title (87% NULL; only known for a subset).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "artist_names",
+              "type": "text",
+              "description": "All credited artists, comma separated (e.g. 'Justin Bieber, Daniel Caesar, Giveon'). Use track_artists for per-artist analysis.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "release_date",
+              "type": "text",
+              "description": "Release date as text: full date, year-month or just year depending on what is known.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "release_year",
+              "type": "integer",
+              "description": "Release year, 1922-2021 (13% NULL). Use for decade trends.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "popularity",
+              "type": "integer",
+              "description": "0-100 popularity score at collection time (2021-2022); driven by recent streams, so recent hits score highest. The top 1,000 tracks have popularity >= 80.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "duration_ms",
+              "type": "integer",
+              "description": "Track length in milliseconds (divide by 60000 for minutes).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "explicit",
+              "type": "boolean",
+              "description": "Whether the track has explicit lyrics (5% overall, rising sharply after 2010).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "danceability",
+              "type": "numeric",
+              "description": "0-1 how suitable for dancing.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "energy",
+              "type": "numeric",
+              "description": "0-1 intensity and activity.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "key",
+              "type": "integer",
+              "description": "Musical key, 0 = C, 1 = C#/Db ... 11 = B.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "loudness",
+              "type": "numeric",
+              "description": "Average loudness in dB, roughly -60 to 0 (higher = louder).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "mode",
+              "type": "integer",
+              "description": "1 = major, 0 = minor.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "speechiness",
+              "type": "numeric",
+              "description": "0-1 presence of spoken words. Above 0.66 = mostly speech.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "acousticness",
+              "type": "numeric",
+              "description": "0-1 confidence the track is acoustic.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "instrumentalness",
+              "type": "numeric",
+              "description": "0-1 likelihood of no vocals.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "liveness",
+              "type": "numeric",
+              "description": "0-1 likelihood of a live recording.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "valence",
+              "type": "numeric",
+              "description": "0-1 musical positiveness: high = happy/cheerful, low = sad/angry. Use this for 'happy vs sad music'.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "tempo",
+              "type": "numeric",
+              "description": "Beats per minute.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "time_signature",
+              "type": "integer",
+              "description": "Beats per bar (3-5).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "is_spoken_word",
+              "type": "boolean",
+              "description": "Mostly speech (audiobooks, poetry, comedy). Exclude for music questions.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "weekly_charts",
+          "description": "Top 50 tracks per country per week by total streams, built from daily top-200 streaming charts. 69 regions (68 countries + 'Global'), weeks of 2016-12-26 to 2021-12-27. Every row joins tracks on track_id; ~72% of chart tracks have audio features. Use country to join demographics.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "region",
+              "type": "text",
+              "description": "Country name, or 'Global' for the worldwide chart.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "country",
+              "type": "text",
+              "description": "Same as region but NULL for Global. Matches demographics.countries.country exactly (e.g. 'United States', 'Czechia').",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "week_start",
+              "type": "date",
+              "description": "Monday of the chart week.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "chart_rank",
+              "type": "integer",
+              "description": "Rank 1-50 within the country-week by total weekly streams.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "track_id",
+              "type": "integer",
+              "description": "Joins tracks.track_id.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [
+                {
+                  "references_schema": "music",
+                  "references_table": "tracks",
+                  "references_column": "track_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "track_name",
+              "type": "text",
+              "description": "Track title (denormalised for convenience).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "artist_names",
+              "type": "text",
+              "description": "Artists, comma separated (denormalised).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "streams",
+              "type": "bigint",
+              "description": "Total streams that week in that country (sum of daily streams while in the daily top 200).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "days_on_top200",
+              "type": "integer",
+              "description": "Days that week the track was in the daily top 200 (1-7).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "best_daily_rank",
+              "type": "integer",
+              "description": "Best daily position that week in the top 200.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        }
+      ],
+      "created_at": ""
+    },
+    {
+      "name": "speed_dating",
+      "description": "Academic speed dating experiment: 551 graduate students at 21 events (2002-2004). Each person had 4-minute dates with everyone of the opposite gender at their event, rated them, and said yes or no. A match is when both said yes.",
+      "visible": true,
+      "tables": [
+        {
+          "name": "dates",
+          "description": "One row per participant per 4-minute date (8,368 rows, each pair appears twice: once from each side). REVEALED preferences: how participant_id rated partner_id and whether they said yes. Join to participants on participant_id for the rater, or on partner_id for the person being rated.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "participant_id",
+              "type": "integer",
+              "description": "The person giving the ratings and the yes/no.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "speed_dating",
+                  "references_table": "participants",
+                  "references_column": "participant_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "partner_id",
+              "type": "integer",
+              "description": "The person being rated. Join to participants for their traits.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [
+                {
+                  "references_schema": "speed_dating",
+                  "references_table": "participants",
+                  "references_column": "participant_id"
+                }
+              ],
+              "created_at": ""
+            },
+            {
+              "name": "wave",
+              "type": "integer",
+              "description": "Event number 1-21.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "date_order",
+              "type": "integer",
+              "description": "Position of this date in the evening (1 = first date of the night).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "said_yes",
+              "type": "boolean",
+              "description": "Whether participant_id wanted to see partner_id again (42% of the time). Women say yes 37%, men 48%.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "partner_said_yes",
+              "type": "boolean",
+              "description": "Whether partner_id said yes to participant_id.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "is_match",
+              "type": "boolean",
+              "description": "Both said yes (16.5% of dates).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "same_race",
+              "type": "boolean",
+              "description": "Whether both are the same race.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interests_correlation",
+              "type": "numeric",
+              "description": "Correlation of the two people's hobby interest ratings, -0.83 to 0.91.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "met_before",
+              "type": "boolean",
+              "description": "Whether they knew each other before the event.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "rated_attractive",
+              "type": "numeric",
+              "description": "participant_id's rating of partner's attractiveness, 1-10. Strongest predictor of said_yes (corr 0.49).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "rated_sincere",
+              "type": "numeric",
+              "description": "Rating of partner's sincerity, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "rated_intelligent",
+              "type": "numeric",
+              "description": "Rating of partner's intelligence, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "rated_fun",
+              "type": "numeric",
+              "description": "Rating of partner's fun, 1-10 (second strongest predictor of a yes).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "rated_ambitious",
+              "type": "numeric",
+              "description": "Rating of partner's ambition, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "rated_shared_interests",
+              "type": "numeric",
+              "description": "Rating of shared interests, 1-10 (13% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "rated_overall_like",
+              "type": "numeric",
+              "description": "Overall, how much participant liked the partner, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "guessed_partner_says_yes",
+              "type": "numeric",
+              "description": "participant_id's guess (1-10) of how likely the partner is to say yes back.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        },
+        {
+          "name": "participants",
+          "description": "One row per participant: demographics, what they say they want in a partner, how they rate themselves, hobbies and post-event follow-up. Balanced: 277 Male / 274 Female.",
+          "visible": true,
+          "columns": [
+            {
+              "name": "participant_id",
+              "type": "integer",
+              "description": "Participant id. Referenced by dates.participant_id and dates.partner_id.",
+              "visible": true,
+              "primary_key": true,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "wave",
+              "type": "integer",
+              "description": "Event number 1-21. Participants only dated people from their own wave.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "gender",
+              "type": "text",
+              "description": "'Male' or 'Female'.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "age",
+              "type": "integer",
+              "description": "Age in years, 18-55 (avg 26).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "race",
+              "type": "text",
+              "description": "One of: 'White/European American' (304), 'Asian/Pacific Islander' (136), 'Latino/Hispanic American' (42), 'Other' (37), 'Black/African American' (26).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "field_of_study",
+              "type": "text",
+              "description": "Free-text field of study, title-cased. Use field_category for grouping.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "field_category",
+              "type": "text",
+              "description": "Field of study grouped into 18 categories, e.g. 'Business/Economics/Finance' (130), 'Biology/Chemistry/Physics' (61), 'Engineering' (56), 'Law' (48), 'Social Science/Psychology' (46), 'Political Science/International Affairs' (46).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "undergrad_school",
+              "type": "text",
+              "description": "Undergraduate institution (43% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "undergrad_median_sat",
+              "type": "integer",
+              "description": "Median SAT score of the undergrad school, 914-1490 (63% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "undergrad_tuition",
+              "type": "numeric",
+              "description": "Annual tuition of the undergrad school in USD (57% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "hometown",
+              "type": "text",
+              "description": "Where the participant grew up, free text.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "hometown_median_income",
+              "type": "numeric",
+              "description": "Median household income of the participant's home zip code, USD (49% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "goal",
+              "type": "text",
+              "description": "Main reason for attending: 'Fun night out' (228), 'Meet new people' (189), 'Get a date' (40), 'To say I did it' (35), 'Other' (30), 'Serious relationship' (22).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "date_frequency",
+              "type": "text",
+              "description": "How often they go on dates: 'Several times a week', 'Twice a week', 'Once a week', 'Twice a month', 'Once a month', 'Several times a year', 'Almost never'.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "go_out_frequency",
+              "type": "text",
+              "description": "How often they go out (not necessarily on dates). Same scale as date_frequency.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "career",
+              "type": "text",
+              "description": "Intended career, free text, title-cased. Use career_category for grouping.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "career_category",
+              "type": "text",
+              "description": "Intended career in 17 categories, e.g. 'Academic/Research' (152), 'Business/Finance/Consulting' (144), 'Lawyer' (47), 'Creative Arts/Entertainment' (46), 'Doctor/Medicine' (26).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "importance_same_race",
+              "type": "integer",
+              "description": "How important it is that a partner is the same race, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "importance_same_religion",
+              "type": "integer",
+              "description": "How important it is that a partner has the same religion, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "expected_happiness",
+              "type": "integer",
+              "description": "Before the event: how happy they expect to be with the people they meet, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "looks_for_attractive",
+              "type": "numeric",
+              "description": "STATED preference: points out of 100 given to attractiveness when asked what they look for in a partner. The six looks_for_* columns sum to 100 per person. Men avg 27, women avg 18.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "looks_for_sincere",
+              "type": "numeric",
+              "description": "Stated preference points (of 100) for sincerity.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "looks_for_intelligent",
+              "type": "numeric",
+              "description": "Stated preference points (of 100) for intelligence.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "looks_for_fun",
+              "type": "numeric",
+              "description": "Stated preference points (of 100) for being fun.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "looks_for_ambitious",
+              "type": "numeric",
+              "description": "Stated preference points (of 100) for ambition.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "looks_for_shared_interests",
+              "type": "numeric",
+              "description": "Stated preference points (of 100) for shared interests.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "self_rated_attractive",
+              "type": "integer",
+              "description": "How attractive they rate themselves, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "self_rated_sincere",
+              "type": "integer",
+              "description": "Self-rated sincerity, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "self_rated_intelligent",
+              "type": "integer",
+              "description": "Self-rated intelligence, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "self_rated_fun",
+              "type": "integer",
+              "description": "Self-rated fun, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "self_rated_ambitious",
+              "type": "integer",
+              "description": "Self-rated ambition, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_sports",
+              "type": "integer",
+              "description": "Interest in playing sports, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_tvsports",
+              "type": "integer",
+              "description": "Interest in watching sports on TV, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_exercise",
+              "type": "integer",
+              "description": "Interest in exercise, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_dining",
+              "type": "integer",
+              "description": "Interest in dining out, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_museums",
+              "type": "integer",
+              "description": "Interest in museums, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_art",
+              "type": "integer",
+              "description": "Interest in art, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_hiking",
+              "type": "integer",
+              "description": "Interest in hiking/camping, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_gaming",
+              "type": "integer",
+              "description": "Interest in gaming, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_clubbing",
+              "type": "integer",
+              "description": "Interest in dancing/clubbing, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_reading",
+              "type": "integer",
+              "description": "Interest in reading, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_tv",
+              "type": "integer",
+              "description": "Interest in TV, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_theater",
+              "type": "integer",
+              "description": "Interest in theater, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_movies",
+              "type": "integer",
+              "description": "Interest in movies, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_concerts",
+              "type": "integer",
+              "description": "Interest in concerts, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_music",
+              "type": "integer",
+              "description": "Interest in music, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_shopping",
+              "type": "integer",
+              "description": "Interest in shopping, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "interest_yoga",
+              "type": "integer",
+              "description": "Interest in yoga/meditation, 1-10.",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "followup_satisfaction",
+              "type": "integer",
+              "description": "Next day: satisfaction with the people met, 1-10 (12% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "followup_times_called_matches",
+              "type": "integer",
+              "description": "Weeks later: how many matches they contacted (52% NULL: did not answer follow-up).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "followup_times_called_by_matches",
+              "type": "integer",
+              "description": "Weeks later: how many matches contacted them (52% NULL).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "followup_went_on_date",
+              "type": "boolean",
+              "description": "Weeks later: whether they went on a real date with any match. NULL = did not answer (52%).",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        }
+      ],
+      "created_at": ""
+    }
+  ],
+  "joins": [
+    {
+      "source_table": "speed_dating.dates",
+      "source_column": "participant_id",
+      "target_table": "speed_dating.participants",
+      "target_column": "participant_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "speed_dating.dates",
+      "source_column": "partner_id",
+      "target_table": "speed_dating.participants",
+      "target_column": "participant_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movies.title_genres",
+      "source_column": "title_id",
+      "target_table": "movies.titles",
+      "target_column": "title_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movies.episodes",
+      "source_column": "series_id",
+      "target_table": "movies.titles",
+      "target_column": "title_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movies.cast_crew",
+      "source_column": "title_id",
+      "target_table": "movies.titles",
+      "target_column": "title_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movies.cast_crew",
+      "source_column": "person_id",
+      "target_table": "movies.people",
+      "target_column": "person_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movies.directors",
+      "source_column": "title_id",
+      "target_table": "movies.titles",
+      "target_column": "title_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movies.directors",
+      "source_column": "person_id",
+      "target_table": "movies.people",
+      "target_column": "person_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movies.writers",
+      "source_column": "title_id",
+      "target_table": "movies.titles",
+      "target_column": "title_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movies.writers",
+      "source_column": "person_id",
+      "target_table": "movies.people",
+      "target_column": "person_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movie_reviews.movies",
+      "source_column": "title_id",
+      "target_table": "movies.titles",
+      "target_column": "title_id",
+      "type": "inner",
+      "cardinality": "one_to_one"
+    },
+    {
+      "source_table": "movie_reviews.ratings",
+      "source_column": "movie_id",
+      "target_table": "movie_reviews.movies",
+      "target_column": "movie_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movie_reviews.tags",
+      "source_column": "movie_id",
+      "target_table": "movie_reviews.movies",
+      "target_column": "movie_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "movie_reviews.movie_genres",
+      "source_column": "movie_id",
+      "target_table": "movie_reviews.movies",
+      "target_column": "movie_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "music.track_artists",
+      "source_column": "track_id",
+      "target_table": "music.tracks",
+      "target_column": "track_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "music.track_artists",
+      "source_column": "artist_id",
+      "target_table": "music.artists",
+      "target_column": "artist_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "music.artist_genres",
+      "source_column": "artist_id",
+      "target_table": "music.artists",
+      "target_column": "artist_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "music.track_genres",
+      "source_column": "track_id",
+      "target_table": "music.tracks",
+      "target_column": "track_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "music.weekly_charts",
+      "source_column": "track_id",
+      "target_table": "music.tracks",
+      "target_column": "track_id",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "music.weekly_charts",
+      "source_column": "country",
+      "target_table": "demographics.countries",
+      "target_column": "country",
+      "type": "left",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "dating_app.users",
+      "source_column": "country",
+      "target_table": "demographics.countries",
+      "target_column": "country",
+      "type": "left",
+      "cardinality": "many_to_one"
+    },
+    {
+      "source_table": "demographics.country_stats",
+      "source_column": "country",
+      "target_table": "demographics.countries",
+      "target_column": "country",
+      "type": "inner",
+      "cardinality": "many_to_one"
+    }
+  ]
+}
