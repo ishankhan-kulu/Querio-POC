@@ -1,0 +1,183 @@
+{
+  "schemas": [
+    {
+      "name": "main",
+      "description": "",
+      "visible": true,
+      "tables": [
+        {
+          "name": "competitor-data-for-llm",
+          "description": "",
+          "visible": true,
+          "columns": [
+            {
+              "name": "row_id",
+              "type": "BIGINT",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "metric_code",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "metric_name",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "company",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "segment",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "period",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "period_start",
+              "type": "DATE",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "frequency",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "value",
+              "type": "DOUBLE",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "unit",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "confidence",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "note",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "source_name",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "source_url",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "kulu_fill",
+              "type": "BOOLEAN",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "kulu_definition",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "kulu_value",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            },
+            {
+              "name": "kulu_comment",
+              "type": "VARCHAR",
+              "description": "",
+              "visible": true,
+              "primary_key": false,
+              "foreign_key": [],
+              "created_at": ""
+            }
+          ],
+          "created_at": ""
+        }
+      ],
+      "created_at": ""
+    }
+  ],
+  "joins": []
+}
